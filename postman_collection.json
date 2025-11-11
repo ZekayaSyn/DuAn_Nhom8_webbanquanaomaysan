@@ -1,0 +1,1560 @@
+
+{
+  "info": {
+    "name": "QL Bán Quần Áo API Collection",
+    "description": "Collection đầy đủ các API để quản lý hệ thống bán quần áo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/qlbanquanao1/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"login\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users.php",
+              "host": ["{{base_url}}"],
+              "path": ["users.php"]
+            }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users.php",
+              "host": ["{{base_url}}"],
+              "path": ["users.php"]
+            }
+          }
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["users.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User By Email",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users.php?email=admin@example.com",
+              "host": ["{{base_url}}"],
+              "path": ["users.php"],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "admin@example.com"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Users",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users.php?search=admin",
+              "host": ["{{base_url}}"],
+              "path": ["users.php"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "admin"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Nguyễn Văn A\",\n  \"email\": \"nguyenvana@example.com\",\n  \"phone\": \"0123456789\",\n  \"password\": \"123456\",\n  \"role_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users.php",
+              "host": ["{{base_url}}"],
+              "path": ["users.php"]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"full_name\": \"Nguyễn Văn A Updated\",\n  \"email\": \"nguyenvana@example.com\",\n  \"phone\": \"0987654321\",\n  \"role_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users.php",
+              "host": ["{{base_url}}"],
+              "path": ["users.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Password Only",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"password_only\": true,\n  \"new_password\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users.php",
+              "host": ["{{base_url}}"],
+              "path": ["users.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users.php",
+              "host": ["{{base_url}}"],
+              "path": ["users.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "item": [
+        {
+          "name": "Get All Roles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/roles.php",
+              "host": ["{{base_url}}"],
+              "path": ["roles.php"]
+            }
+          }
+        },
+        {
+          "name": "Get Role By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/roles.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["roles.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_name\": \"Nhân viên kho\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/roles.php",
+              "host": ["{{base_url}}"],
+              "path": ["roles.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_id\": 1,\n  \"role_name\": \"Quản trị viên\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/roles.php",
+              "host": ["{{base_url}}"],
+              "path": ["roles.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Role",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/roles.php",
+              "host": ["{{base_url}}"],
+              "path": ["roles.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/categories.php",
+              "host": ["{{base_url}}"],
+              "path": ["categories.php"]
+            }
+          }
+        },
+        {
+          "name": "Get Category By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/categories.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["categories.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_name\": \"Áo thun\",\n  \"description\": \"Các loại áo thun nam nữ\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categories.php",
+              "host": ["{{base_url}}"],
+              "path": ["categories.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": 1,\n  \"category_name\": \"Áo thun cao cấp\",\n  \"description\": \"Áo thun chất lượng cao\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categories.php",
+              "host": ["{{base_url}}"],
+              "path": ["categories.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categories.php",
+              "host": ["{{base_url}}"],
+              "path": ["categories.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products.php",
+              "host": ["{{base_url}}"],
+              "path": ["products.php"]
+            }
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["products.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Products By Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products.php?category_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["products.php"],
+              "query": [
+                {
+                  "key": "category_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Products",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products.php?search=áo",
+              "host": ["{{base_url}}"],
+              "path": ["products.php"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "áo"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Active Products",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products.php?active=true",
+              "host": ["{{base_url}}"],
+              "path": ["products.php"],
+              "query": [
+                {
+                  "key": "active",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": 1,\n  \"product_name\": \"Áo thun cotton\",\n  \"size\": \"M, L, XL\",\n  \"color\": \"Trắng, Đen\",\n  \"material\": \"Cotton 100%\",\n  \"unit\": \"Cái\",\n  \"import_price\": 50000,\n  \"retail_price\": 100000,\n  \"description\": \"Áo thun cotton cao cấp\",\n  \"status\": \"Đang bán\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/products.php",
+              "host": ["{{base_url}}"],
+              "path": ["products.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"category_id\": 1,\n  \"product_name\": \"Áo thun cotton cao cấp\",\n  \"size\": \"S, M, L, XL\",\n  \"color\": \"Trắng, Đen, Xám\",\n  \"material\": \"Cotton 100%\",\n  \"unit\": \"Cái\",\n  \"import_price\": 60000,\n  \"retail_price\": 120000,\n  \"description\": \"Áo thun cotton cao cấp nhập khẩu\",\n  \"status\": \"Đang bán\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/products.php",
+              "host": ["{{base_url}}"],
+              "path": ["products.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Product Status Only",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"status_only\": true,\n  \"status\": \"Ngừng bán\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/products.php",
+              "host": ["{{base_url}}"],
+              "path": ["products.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/products.php",
+              "host": ["{{base_url}}"],
+              "path": ["products.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/customers.php",
+              "host": ["{{base_url}}"],
+              "path": ["customers.php"]
+            }
+          }
+        },
+        {
+          "name": "Get Customer By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/customers.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["customers.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Customer By Phone",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/customers.php?phone=0123456789",
+              "host": ["{{base_url}}"],
+              "path": ["customers.php"],
+              "query": [
+                {
+                  "key": "phone",
+                  "value": "0123456789"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Customers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/customers.php?search=nguyễn",
+              "host": ["{{base_url}}"],
+              "path": ["customers.php"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "nguyễn"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Top Customers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/customers.php?top=true&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["customers.php"],
+              "query": [
+                {
+                  "key": "top",
+                  "value": "true"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Trần Thị B\",\n  \"phone\": \"0987654321\",\n  \"email\": \"tranthib@example.com\",\n  \"address\": \"123 Đường ABC, Quận 1, TP.HCM\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/customers.php",
+              "host": ["{{base_url}}"],
+              "path": ["customers.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"full_name\": \"Trần Thị B Updated\",\n  \"phone\": \"0987654321\",\n  \"email\": \"tranthib.new@example.com\",\n  \"address\": \"456 Đường XYZ, Quận 2, TP.HCM\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/customers.php",
+              "host": ["{{base_url}}"],
+              "path": ["customers.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Customer Points Only",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"points_only\": true,\n  \"points\": 100\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/customers.php",
+              "host": ["{{base_url}}"],
+              "path": ["customers.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Customer",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/customers.php",
+              "host": ["{{base_url}}"],
+              "path": ["customers.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "Get All Suppliers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/suppliers.php",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers.php"]
+            }
+          }
+        },
+        {
+          "name": "Get Supplier By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/suppliers.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Suppliers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/suppliers.php?search=công ty",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers.php"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "công ty"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Supplier",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplier_name\": \"Công ty TNHH ABC\",\n  \"contact_name\": \"Nguyễn Văn C\",\n  \"phone\": \"0123456789\",\n  \"email\": \"abc@company.com\",\n  \"address\": \"789 Đường DEF, Quận 3, TP.HCM\",\n  \"note\": \"Nhà cung cấp chính\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/suppliers.php",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Supplier",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplier_id\": 1,\n  \"supplier_name\": \"Công ty TNHH ABC Updated\",\n  \"contact_name\": \"Nguyễn Văn C\",\n  \"phone\": \"0987654321\",\n  \"email\": \"abc.new@company.com\",\n  \"address\": \"999 Đường GHI, Quận 4, TP.HCM\",\n  \"note\": \"Nhà cung cấp VIP\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/suppliers.php",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Supplier",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplier_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/suppliers.php",
+              "host": ["{{base_url}}"],
+              "path": ["suppliers.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/orders.php",
+              "host": ["{{base_url}}"],
+              "path": ["orders.php"]
+            }
+          }
+        },
+        {
+          "name": "Get Order By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/orders.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["orders.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Orders By Customer",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/orders.php?customer_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["orders.php"],
+              "query": [
+                {
+                  "key": "customer_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Orders By Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/orders.php?status=Đang xử lý",
+              "host": ["{{base_url}}"],
+              "path": ["orders.php"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Đang xử lý"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Revenue Statistics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/orders.php?revenue=true&start_date=2024-01-01&end_date=2024-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["orders.php"],
+              "query": [
+                {
+                  "key": "revenue",
+                  "value": "true"
+                },
+                {
+                  "key": "start_date",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2024-12-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"user_id\": 1,\n  \"total_amount\": 500000,\n  \"status\": \"Đang xử lý\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/orders.php",
+              "host": ["{{base_url}}"],
+              "path": ["orders.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": 1,\n  \"customer_id\": 1,\n  \"total_amount\": 600000,\n  \"status\": \"Hoàn thành\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/orders.php",
+              "host": ["{{base_url}}"],
+              "path": ["orders.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Order Status Only",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": 1,\n  \"status_only\": true,\n  \"status\": \"Hoàn thành\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/orders.php",
+              "host": ["{{base_url}}"],
+              "path": ["orders.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Order",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/orders.php",
+              "host": ["{{base_url}}"],
+              "path": ["orders.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Import Receipts",
+      "item": [
+        {
+          "name": "Get All Import Receipts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/import_receipts.php",
+              "host": ["{{base_url}}"],
+              "path": ["import_receipts.php"]
+            }
+          }
+        },
+        {
+          "name": "Get Import Receipt By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/import_receipts.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["import_receipts.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Import Receipts By Supplier",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/import_receipts.php?supplier_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["import_receipts.php"],
+              "query": [
+                {
+                  "key": "supplier_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Import Statistics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/import_receipts.php?statistics=true&start_date=2024-01-01&end_date=2024-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["import_receipts.php"],
+              "query": [
+                {
+                  "key": "statistics",
+                  "value": "true"
+                },
+                {
+                  "key": "start_date",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2024-12-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Import Receipt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplier_id\": 1,\n  \"total_amount\": 10000000,\n  \"note\": \"Nhập hàng tháng 1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/import_receipts.php",
+              "host": ["{{base_url}}"],
+              "path": ["import_receipts.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Import Receipt",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receipt_id\": 1,\n  \"supplier_id\": 1,\n  \"total_amount\": 12000000,\n  \"note\": \"Nhập hàng tháng 1 (đã cập nhật)\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/import_receipts.php",
+              "host": ["{{base_url}}"],
+              "path": ["import_receipts.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Import Receipt",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receipt_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/import_receipts.php",
+              "host": ["{{base_url}}"],
+              "path": ["import_receipts.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "Get All Inventory",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/inventory.php",
+              "host": ["{{base_url}}"],
+              "path": ["inventory.php"]
+            }
+          }
+        },
+        {
+          "name": "Get Inventory By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/inventory.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["inventory.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Inventory By Product",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/inventory.php?product_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["inventory.php"],
+              "query": [
+                {
+                  "key": "product_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Low Stock Items",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/inventory.php?low_stock=true",
+              "host": ["{{base_url}}"],
+              "path": ["inventory.php"],
+              "query": [
+                {
+                  "key": "low_stock",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Total Inventory Value",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/inventory.php?total_value=true",
+              "host": ["{{base_url}}"],
+              "path": ["inventory.php"],
+              "query": [
+                {
+                  "key": "total_value",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Check Availability",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/inventory.php?check_availability=true&product_id=1&size=M&color=Trắng&quantity=5",
+              "host": ["{{base_url}}"],
+              "path": ["inventory.php"],
+              "query": [
+                {
+                  "key": "check_availability",
+                  "value": "true"
+                },
+                {
+                  "key": "product_id",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "M"
+                },
+                {
+                  "key": "color",
+                  "value": "Trắng"
+                },
+                {
+                  "key": "quantity",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Inventory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"size\": \"M\",\n  \"color\": \"Trắng\",\n  \"quantity\": 100,\n  \"min_threshold\": 10\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/inventory.php",
+              "host": ["{{base_url}}"],
+              "path": ["inventory.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Inventory",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inventory_id\": 1,\n  \"quantity\": 150,\n  \"min_threshold\": 15\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/inventory.php",
+              "host": ["{{base_url}}"],
+              "path": ["inventory.php"]
+            }
+          }
+        },
+        {
+          "name": "Update Inventory Quantity Change",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inventory_id\": 1,\n  \"quantity_change\": 50\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/inventory.php",
+              "host": ["{{base_url}}"],
+              "path": ["inventory.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Inventory",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inventory_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/inventory.php",
+              "host": ["{{base_url}}"],
+              "path": ["inventory.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activity Logs",
+      "item": [
+        {
+          "name": "Get All Logs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/activity_log.php?limit=100",
+              "host": ["{{base_url}}"],
+              "path": ["activity_log.php"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Log By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/activity_log.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["activity_log.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Logs By User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/activity_log.php?user_id=1&limit=50",
+              "host": ["{{base_url}}"],
+              "path": ["activity_log.php"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Logs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/activity_log.php?search=đăng nhập&limit=50",
+              "host": ["{{base_url}}"],
+              "path": ["activity_log.php"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "đăng nhập"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Logs By Date Range",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/activity_log.php?date_range=true&start_date=2024-01-01&end_date=2024-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["activity_log.php"],
+              "query": [
+                {
+                  "key": "date_range",
+                  "value": "true"
+                },
+                {
+                  "key": "start_date",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2024-12-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Recent Logs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/activity_log.php?recent=true&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["activity_log.php"],
+              "query": [
+                {
+                  "key": "recent",
+                  "value": "true"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Log",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"action\": \"Đăng nhập hệ thống\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/activity_log.php",
+              "host": ["{{base_url}}"],
+              "path": ["activity_log.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Log By ID",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"log_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/activity_log.php",
+              "host": ["{{base_url}}"],
+              "path": ["activity_log.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Logs By User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/activity_log.php",
+              "host": ["{{base_url}}"],
+              "path": ["activity_log.php"]
+            }
+          }
+        },
+        {
+          "name": "Delete Old Logs",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"before_date\": \"2024-01-01\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/activity_log.php",
+              "host": ["{{base_url}}"],
+              "path": ["activity_log.php"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
